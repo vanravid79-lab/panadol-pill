@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khmer Daily – Panadol Extra underlay 640x1280</title>
+
+  <style>
+    @font-face {
+      font-family: "Noto Sans Khmer";
+      font-weight: 400;
+      src: url(assets/NotoSansKhmer-400.woff2) format("woff2");
+    }
+
+    @font-face {
+      font-family: "Noto Sans Khmer";
+      font-weight: 700;
+      src: url(assets/NotoSansKhmer-700.woff2) format("woff2");
+    }
+
+    @font-face {
+      font-family: "Noto Sans Khmer";
+      font-weight: 800;
+      src: url(assets/NotoSansKhmer-800.woff2) format("woff2");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    #art {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 480px;
+      height: 960px;
+      transform: scale(1.33333);
+      transform-origin: 0 0;
+      overflow: hidden;
+      background: #c3182a;
+      font-family: "Noto Sans Khmer", system-ui, sans-serif;
+    }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .abs {
+      position: absolute;
+      display: block;
+      will-change: transform, opacity;
+    }
+
+    .bg {
+      background: linear-gradient(180deg,
+          #b40f20 0%, #d4202e 38%, #c3182a 68%, #9b0b19 100%);
+    }
+
+    .glow {
+      background: radial-gradient(ellipse 230px 250px at 240px 420px,
+          rgba(255, 215, 215, .26), rgba(255, 200, 200, .10) 55%, transparent 100%);
+    }
+
+    .flare {
+      background: radial-gradient(circle 46px at 158px 420px,
+          rgba(255, 255, 255, .95), rgba(255, 255, 255, .45) 40%, transparent 100%);
+      mix-blend-mode: screen;
+    }
+
+    /* positions (px, from the reference video) */
+    #logo {
+      left: 183px;
+      top: 46px;
+    }
+
+    #head1 {
+      left: 30px;
+      top: 214px;
+    }
+
+    #ten {
+      left: -114px;
+      top: 298px;
+      width: 572px;
+      height: 252px;
+      clip-path: inset(0 0 0 238px);
+      transform-origin: 337px 126px;
+    }
+
+    #ten img {
+      display: block;
+    }
+
+    #cracks {
+      left: 0;
+      top: 0;
+      fill: none;
+      stroke: #120709;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #chevrons {
+      left: 226px;
+      top: 596px;
+      width: 28px;
+      height: 50px;
+    }
+
+    #chevrons svg {
+      position: absolute;
+      left: 0;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #swipe {
+      left: 130px;
+      width: 220px;
+      top: 852px;
+      padding: 4px 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 21px;
+      line-height: 32px;
+      color: rgba(255, 255, 255, .9);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .35);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    /* end-card artwork never blocks clicks on the swipe hint */
+    #head37,
+    .box,
+    #pillText,
+    #foot {
+      pointer-events: none;
+    }
+
+    .waiting #swipe,
+    .waiting #pill,
+    .waiting #chevrons {
+      cursor: pointer;
+    }
+
+    .pill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 215px;
+      height: auto;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35));
+    }
+
+    .pill.ghost {
+      filter: blur(1.5px);
+    }
+
+    #ripple {
+      left: 0;
+      top: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(255, 255, 255, .85), rgba(255, 255, 255, .35) 60%, rgba(255, 255, 255, 0));
+      box-shadow: 0 0 10px rgba(255, 255, 255, .6);
+    }
+
+    #shards {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 480px;
+      height: 960px;
+      pointer-events: none;
+    }
+
+    #flash {
+      background: linear-gradient(180deg, rgba(190, 205, 255, .7), rgba(255, 190, 200, .85));
+      opacity: 0;
+    }
+
+    #head37 {
+      left: 30px;
+      top: 196px;
+    }
+
+    .box {
+      width: 250px;
+      height: 164px;
+    }
+
+    #box1 {
+      left: 22px;
+      top: 322px;
+    }
+
+    #box2 {
+      left: 208px;
+      top: 498px;
+    }
+
+    .box img {
+      display: block;
+      width: 250px;
+      height: auto;
+    }
+
+    .sheen {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(3% 6%, 100% 0, 99% 93%, 0 100%);
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .75) 50%, transparent 65%) -120% 0 / 60% 100% no-repeat;
+      mix-blend-mode: screen;
+      opacity: 0;
+    }
+
+    #pillText {
+      left: 82px;
+      top: 676px;
+    }
+
+    #cta {
+      left: 128px;
+      top: 772px;
+      width: 224px;
+      height: 56px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      color: #dc1f2d;
+      text-decoration: none;
+      background: linear-gradient(180deg, #fff 0%, #f3f3f6 70%, #dcdce2 100%);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, .35), inset 0 -3px 5px rgba(0, 0, 0, .08);
+    }
+
+    #foot {
+      left: 46px;
+      top: 850px;
+    }
+
+    /* every timeline element starts hidden; script.js drives the rest */
+    #logo,
+    #head1,
+    #ten,
+    #cracks,
+    #chevrons,
+    #swipe,
+    #head37,
+    .box,
+    #pillText,
+    #cta,
+    #foot {
+      opacity: 0;
+    }
+
+    /* ====== article ====== */
+    body {
+      background: #eef0f3;
+      color: #1d2330;
+      font-family: "Noto Sans Khmer", system-ui, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      min-height: 100vh;
+      box-shadow: 0 0 24px rgba(0, 0, 0, .08);
+    }
+
+    header {
+      position: relative;
+      z-index: 5;
+      background: #fff;
+      padding: 16px;
+      border-bottom: 3px solid #c3182a;
+      transform: translateZ(0);
+    }
+
+    header h1 {
+      font-size: 22px;
+      line-height: 1.4;
+      font-weight: 800;
+      color: #c3182a;
+    }
+
+    .post {
+      padding: 16px 16px 0;
+    }
+
+    .date-meta,
+    .post h2,
+    .post>p {
+      position: relative;
+      z-index: 5;
+      background: #fff;
+      transform: translateZ(0);
+    }
+
+    .date-meta {
+      font-size: 13px;
+      color: #6a7280;
+      margin-bottom: 10px;
+    }
+
+    .post h2 {
+      font-size: 21px;
+      line-height: 1.6;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .post p {
+      font-size: 16px;
+      line-height: 1.9;
+      margin: 0;
+      padding: 12px 0;
+    }
+
+    .sknteam_image {
+      position: relative;
+      z-index: 5;
+      margin: 16px -16px;
+      background: #fff;
+      transform: translateZ(0);
+    }
+
+    .sknteam_image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 120px;
+    }
+
+    /* Bottom article wrapper for smooth scroll over underlay */
+    .article-bottom {
+      position: relative;
+      z-index: 5;
+      margin: 0 -16px;
+      padding: 8px 16px 0;
+      background: #fff;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+
+    footer {
+      position: relative;
+      z-index: 5;
+      background: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #6a7280;
+      border-top: 1px solid #e3e6ea;
+      transform: translateZ(0);
+    }
+
+    /* ====== underlay: full 640 x 1280 ad ====== */
+    .underlay-slot {
+      position: relative;
+      z-index: 1;
+      width: calc(100% + 32px);
+      height: 145vh;
+      height: 145svh;
+      min-height: 760px;
+      margin: 16px -16px 0;
+      background: #c3182a;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .underlay-fixed-content {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0);
+      -webkit-clip-path: inset(0);
+      pointer-events: auto;
+    }
+
+    .underlay-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: #c3182a;
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
+    }
+
+    #stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 640px;
+      height: 1280px;
+      transform-origin: 0 0;
+      overflow: hidden;
+      background: #c3182a;
+      will-change: transform;
+    }
+
+    .ad-label {
+      position: absolute;
+      z-index: 3;
+      top: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font: 600 10px/16px system-ui, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(0, 0, 0, .45);
+      pointer-events: none;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1 style="color: black;">សារព័ត៌មាន Khmer Daily</h1>
+    </header>
+
+    <div class="post">
+      <div class="date-meta">ថ្ងៃព្រហស្បតិ៍ ទី៩ ខែមេសា ឆ្នាំ២០២៦</div>
+
+      <h2>ត្រៀមរៀបចំព្រឹត្តិការណ៍ "អង្គរសង្ក្រាន្ត" ដ៏ធំសម្បើមនៅខេត្តសៀមរាប ដើម្បីអបអរសាទរបុណ្យចូលឆ្នាំថ្មី</h2>
+
+      <div class="sknteam_image">
+        <img src="https://sknteam.com/media/ai_cambodia.jpeg" alt="News Image" />
+      </div>
+
+      <p>
+        <strong>ខេត្តសៀមរាប៖</strong> អាជ្ញាធរខេត្តសៀមរាបបានប្រកាសថា
+        ត្រៀមខ្លួនរួចជាស្រេចក្នុងការរៀបចំព្រឹត្តិការណ៍
+        "អង្គរសង្ក្រាន្ត" ឆ្នាំ២០២៦ ខាងមុខនេះ។ ព្រឹត្តិការណ៍នេះនឹងនាំមកនូវការបង្ហាញវប្បធម៌ខ្មែរដ៏សម្បូរបែប
+        ល្បែងប្រជាប្រិយ និងការប្រគំតន្ត្រីខ្នាតធំដើម្បីទទួលស្វាគមន៍ភ្ញៀវទេសចរជាតិ និងអន្តរជាតិ។
+      </p>
+
+      <div class="underlay-slot" id="slot">
+
+        <div class="underlay-fixed-content">
+
+
+          <div class="underlay-banner" id="adbox">
+
+            <!-- 640 x 1280 mobile underlay creative -->
+            <div id="stage" aria-label="Animated Panadol Extra ad">
+
+              <div id="art">
+
+                <div class="layer bg"></div>
+                <div class="layer glow" id="glow"></div>
+                <div class="layer flare" id="flare"></div>
+
+                <img id="logo" class="abs" src="assets/logo.png" alt="Panadol" width="105">
+                <img id="head1" class="abs" src="assets/head-10types.png" alt="" width="420">
+
+                <!-- the big "10" with cracks -->
+                <div id="ten" class="abs">
+                  <img src="assets/ten1.png" alt="10" width="572">
+                </div>
+                <svg id="cracks" class="abs" viewBox="0 0 480 960" width="480" height="960" aria-hidden="true"></svg>
+
+                <!-- swipe hint -->
+                <div id="chevrons" class="abs" aria-hidden="true">
+                  <svg viewBox="0 0 28 12" width="28" height="12">
+                    <path d="M1 11 14 1 27 11" />
+                  </svg>
+                  <svg viewBox="0 0 28 12" width="28" height="12">
+                    <path d="M1 11 14 1 27 11" />
+                  </svg>
+                </div>
+                <div id="swipe" class="abs khmer" role="button" tabindex="0" aria-label="Swipe up">អូសឡើងលើ</div>
+
+                <!-- the pill (plus motion-blur ghosts) -->
+                <img class="pill ghost" src="assets/pill.png" alt="">
+                <img class="pill ghost" src="assets/pill.png" alt="">
+                <img class="pill ghost" src="assets/pill.png" alt="">
+                <img id="pill" class="pill" src="assets/pill.png" alt="Panadol Extra tablet">
+                <div id="ripple" class="abs"></div>
+
+                <!-- shatter + flash -->
+                <canvas id="shards" width="1440" height="2880"></canvas>
+                <div class="layer" id="flash"></div>
+
+                <!-- end card -->
+                <img id="head37" class="abs" src="assets/head-37.png"
+                  alt="អានុភាពបន្ថយការឈឺចាប់ខ្លាំងជាងធម្មតាដល់ទៅ 37%" width="420">
+                <div id="box1" class="box abs"><img src="assets/box-extra.png" alt="Panadol Extra" width="250">
+                  <div class="sheen"></div>
+                </div>
+                <div id="box2" class="box abs"><img src="assets/product2.png" alt="Panadol" width="250">
+                  <div class="sheen"></div>
+                </div>
+                <img id="pillText" class="abs" src="assets/pill-text-red.png"
+                  alt="បន្ថយការឈឺចាប់បានលឿន និងមានប្រសិទ្ធភាព" width="308">
+                <a id="cta" class="abs khmer" href="#">ស្វែងយល់បន្ថែម</a>
+                <img id="foot" class="abs" src="assets/foot-10types.png" alt="ប្រឆាំងការឈឺចាប់ដែលពិបាកទាំង 10 ប្រភេទ"
+                  width="391">
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="article-bottom">
+        <p>
+          លោកអភិបាលខេត្តបានបញ្ជាក់ថា ការរៀបចំនៅឆ្នាំនេះនឹងមានភាពខុសប្លែកពីឆ្នាំមុនៗ
+          ដោយមានការបន្ថែមនូវតំបន់កម្សាន្តថ្មីៗ
+          និងការតាំងពិព័រណ៍ផលិតផលក្នុងស្រុកមកពីគ្រប់ខេត្តក្រុង។ នេះគឺជាឱកាសដ៏ល្អក្នុងការបង្ហាញពីសន្តិភាព
+          និងការរីកចម្រើននៃវិស័យទេសចរណ៍នៅក្នុងតំបន់សៀមរាបអង្គរ។
+        </p>
+
+        <p>
+          ទន្ទឹមនឹងនេះដែរ កម្លាំងសមត្ថកិច្ចគ្រប់លំដាប់ថ្នាក់បានត្រៀមលក្ខណៈរួចជាស្រេច ដើម្បីការពារសន្តិសុខ
+          និងសណ្តាប់ធ្នាប់ជូនបងប្អូនប្រជាពលរដ្ឋ។ អាជ្ញាធរក៏បានអំពាវនាវដល់ម្ចាស់អាជីវកម្មសេវាកម្មទេសចរណ៍ទាំងអស់
+          កុំឲ្យមានការដំឡើងថ្លៃហួសហេតុក្នុងអំឡុងពេលបុណ្យប្រពៃណីជាតិនេះ។
+        </p>
+
+        <p>
+          គួរបញ្ជាក់ផងដែរថា ព្រឹត្តិការណ៍អង្គរសង្ក្រាន្តមិនត្រឹមតែជាការសប្បាយរីករាយប៉ុណ្ណោះទេ
+          ប៉ុន្តែវាក៏ជាការរួមចំណែកយ៉ាងសំខាន់ក្នុងការថែរក្សា
+          និងលើកកម្ពស់មរតកវប្បធម៌ដូនតាខ្មែរឲ្យកាន់តែល្បីល្បាញលើឆាកអន្តរជាតិ។
+        </p>
+
+        <div class="sknteam_image">
+          <img src="https://sknteam.com/media/ai_cambodia.jpeg" alt="Footer Logo" />
+        </div>
+      </div>
+    </div>
+
+    <footer>រក្សាសិទ្ធិគ្រប់យ៉ាង &copy; 2026 Khmer Daily News</footer>
+  </div>
+
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+
+      const stage = $("stage");
+      const art = $("art");
+
+      const DURATION = 9.0;
+      const HOLD = 1.0;
+      const FADE = 0.4;
+      const T_SHATTER = 4.55;
+      const T_WAIT = 2.55;
+      const TOTAL = DURATION + HOLD + FADE;
+
+      /* ---------- helpers ---------- */
+
+      const clamp = (x, a = 0, b = 1) =>
+        Math.min(b, Math.max(a, x));
+
+      const lerp = (a, b, k) =>
+        a + (b - a) * k;
+
+      const eOut = k => 1 - Math.pow(1 - k, 3);
+      const eIn = k => k * k * k;
+
+      const eIO = k =>
+        k < .5
+          ? 4 * k * k * k
+          : 1 - Math.pow(-2 * k + 2, 3) / 2;
+
+      const lin = k => k;
+
+      const prog = (t, a, b, e = eOut) =>
+        e(clamp((t - a) / (b - a)));
+
+      // keys: [time, {props}, easing-into-this-key]
+      function track(t, keys) {
+        if (t <= keys[0][0]) {
+          return { ...keys[0][1] };
+        }
+
+        for (let i = 1; i < keys.length; i++) {
+          if (t <= keys[i][0]) {
+            const [t0, a] = keys[i - 1];
+            const [t1, b, e = eIO] = keys[i];
+
+            const k = e((t - t0) / (t1 - t0));
+            const o = {};
+
+            for (const p in b) {
+              o[p] = lerp(a[p], b[p], k);
+            }
+
+            return o;
+          }
+        }
+
+        return { ...keys[keys.length - 1][1] };
+      }
+
+      /* ---------- seeded random ---------- */
+
+      let seed = 7;
+
+      const rnd = () =>
+        ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+      const rr = (a, b) => a + (b - a) * rnd();
+
+      /* ---------- cracks ---------- */
+
+      const O = { x: 188, y: 422 };
+      const cracks = [];
+
+      function jagged(x, y, ang, len) {
+        let d = `M${x.toFixed(1)} ${y.toFixed(1)}`;
+        let l = 0;
+
+        while (l < len) {
+          const s = rr(9, 18);
+
+          ang += rr(-.38, .38);
+          x += Math.cos(ang) * s;
+          y += Math.sin(ang) * s;
+          l += s;
+
+          d += ` L${x.toFixed(1)} ${y.toFixed(1)}`;
+        }
+
+        return { d, x, y, ang };
+      }
+
+      for (let i = 0; i < 16; i++) {
+        const a =
+          -Math.PI * .75 +
+          (i / 15) * Math.PI * 1.5 +
+          rr(-.12, .12);
+
+        const c = jagged(O.x, O.y, a, rr(55, 170));
+
+        cracks.push({
+          d: c.d,
+          start: 3.74 + rr(0, .12),
+          dur: rr(.25, .5)
+        });
+
+        if (rnd() < .65) {
+          const k = jagged(
+            lerp(O.x, c.x, .55),
+            lerp(O.y, c.y, .55),
+            c.ang + (rnd() < .5 ? -1 : 1) * rr(.6, 1),
+            rr(25, 65)
+          );
+
+          cracks.push({
+            d: k.d,
+            start: 3.9 + rr(0, .2),
+            dur: rr(.2, .35)
+          });
+        }
+      }
+
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = $("cracks");
+
+      cracks.forEach(c => {
+        const p = document.createElementNS(NS, "path");
+
+        p.setAttribute("d", c.d);
+        p.setAttribute("pathLength", "1");
+
+        p.style.strokeDasharray = "1";
+        p.style.strokeDashoffset = "1";
+
+        svg.appendChild(p);
+        c.el = p;
+      });
+
+      /* ---------- pill pose ---------- */
+
+      const PW = 215;
+      const PH = PW * 222 / 523;
+
+      const sm = k => k * k * (3 - 2 * k);
+
+      const PK = [
+        [1.35, { x: 240, y: 800, r: -90, s: .92 }, 1],
+        [1.9, { x: 240, y: 748, r: -90, s: 1 }, 1],
+        [3.0, { x: 240, y: 748, r: -90, s: 1 }, 1],
+        [3.14, { x: 240, y: 784, r: -88, s: .97 }, 1],
+        [3.4, { x: 203, y: 692, r: -62, s: .9 }],
+        [3.56, { x: 150, y: 640, r: -30, s: .86 }],
+        [3.72, { x: 91, y: 420, r: 0, s: .83 }, 1],
+        [4.3, { x: 97, y: 420, r: 0, s: .83 }, 1],
+        [4.55, { x: 41, y: 420, r: 0, s: .83 }, 1]
+      ];
+
+      function pillPose(t) {
+        t = clamp(t, PK[0][0], PK[PK.length - 1][0]);
+
+        let i = 0;
+
+        while (i < PK.length - 2 && t > PK[i + 1][0]) {
+          i++;
+        }
+
+        const [t1, a, s1] = PK[i];
+        const [t2, b, s2] = PK[i + 1];
+
+        const dt = t2 - t1;
+        const u = (t - t1) / dt;
+
+        const p = {};
+
+        const u2 = u * u;
+        const u3 = u2 * u;
+
+        const h00 = 2 * u3 - 3 * u2 + 1;
+        const h10 = u3 - 2 * u2 + u;
+        const h01 = -2 * u3 + 3 * u2;
+        const h11 = u3 - u2;
+
+        for (const k in a) {
+          const p0 = PK[i - 1] ? PK[i - 1][1][k] : a[k];
+          const t0 = PK[i - 1] ? PK[i - 1][0] : t1;
+
+          const p3 = PK[i + 2] ? PK[i + 2][1][k] : b[k];
+          const t3 = PK[i + 2] ? PK[i + 2][0] : t2;
+
+          const m1 = s1
+            ? 0
+            : (b[k] - p0) / (t2 - t0) * dt;
+
+          const m2 = s2
+            ? 0
+            : (p3 - a[k]) / (t3 - t1) * dt;
+
+          p[k] =
+            h00 * a[k] +
+            h10 * m1 +
+            h01 * b[k] +
+            h11 * m2;
+        }
+
+        p.o = prog(t, 1.35, 1.9, sm);
+
+        if (t > 1.9 && t < 3.0) {
+          p.y +=
+            Math.sin((t - 1.9) / 1.1 * Math.PI * 2) *
+            4 *
+            prog(t, 1.9, 2.3, sm) *
+            (1 - prog(t, 2.7, 3.0, sm));
+        }
+
+        return p;
+      }
+
+      const poseCSS = p =>
+        `translate3d(${(p.x - PW / 2).toFixed(2)}px,${(p.y - PH / 2).toFixed(2)}px,0) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`;
+
+      /* ---------- shatter canvas ---------- */
+
+      const cv = $("shards");
+      const ctx = cv.getContext("2d");
+
+      const comp = document.createElement("canvas");
+
+      comp.width = 1440;
+      comp.height = 2880;
+
+      const cc = comp.getContext("2d");
+      cc.scale(3, 3);
+
+      const shards = [];
+
+      function buildComposite() {
+        cc.clearRect(0, 0, 480, 960);
+
+        cc.save();
+        cc.beginPath();
+        cc.rect(124, 0, 400, 960);
+        cc.clip();
+
+        cc.drawImage(
+          $("ten").firstElementChild,
+          -114,
+          298,
+          572,
+          252
+        );
+
+        cc.restore();
+
+        cc.strokeStyle = "#120709";
+        cc.lineWidth = 1.4;
+        cc.lineCap = "round";
+        cc.lineJoin = "round";
+
+        cracks.forEach(c => {
+          cc.stroke(new Path2D(c.d));
+        });
+
+        const p = pillPose(T_SHATTER);
+
+        cc.save();
+
+        cc.translate(p.x, p.y);
+        cc.rotate(p.r * Math.PI / 180);
+        cc.scale(p.s, p.s);
+
+        cc.drawImage(
+          $("pill"),
+          -PW / 2,
+          -PH / 2,
+          PW,
+          PH
+        );
+
+        cc.restore();
+
+        const X0 = -10;
+        const X1 = 470;
+        const Y0 = 285;
+        const Y1 = 555;
+
+        const NX = 10;
+        const NY = 6;
+
+        const pts = [];
+
+        for (let j = 0; j <= NY; j++) {
+          pts[j] = [];
+
+          for (let i = 0; i <= NX; i++) {
+            const ex = i === 0 || i === NX;
+            const ey = j === 0 || j === NY;
+
+            pts[j][i] = [
+              X0 + (X1 - X0) * i / NX + (ex ? 0 : rr(-14, 14)),
+              Y0 + (Y1 - Y0) * j / NY + (ey ? 0 : rr(-14, 14))
+            ];
+          }
+        }
+
+        for (let j = 0; j < NY; j++) {
+          for (let i = 0; i < NX; i++) {
+            const a = pts[j][i];
+            const b = pts[j][i + 1];
+            const c = pts[j + 1][i + 1];
+            const d = pts[j + 1][i];
+
+            const triangles = rnd() < .5
+              ? [[a, b, c], [a, c, d]]
+              : [[a, b, d], [b, c, d]];
+
+            triangles.forEach(tri => {
+              const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3;
+              const cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+
+              const dx = cx - 150;
+              const dy = cy - 420;
+
+              const len = Math.hypot(dx, dy) || 1;
+              const sp = rr(500, 1100);
+
+              shards.push({
+                tri,
+                cx,
+                cy,
+                vx: dx / len * sp * .55 + rr(-90, 90),
+                vy: -sp * rr(.7, 1.3) - 120 + dy / len * 150,
+                w: rr(-9, 9),
+                f: rr(3, 9),
+                ph: rr(0, 6.28),
+                delay: rr(0, .12)
+              });
+            });
+          }
+        }
+      }
+
+      function drawShards(t) {
+        ctx.setTransform(3, 0, 0, 3, 0, 0);
+        ctx.clearRect(0, 0, 480, 960);
+
+        if (t < T_SHATTER || t > T_SHATTER + 1.8) {
+          return;
+        }
+
+        for (const s of shards) {
+          const u = Math.max(0, t - T_SHATTER - s.delay);
+
+          const x = s.cx + s.vx * u;
+          const y = s.cy + s.vy * u + 150 * u * u;
+
+          const alpha = 1 - clamp((u - .9) / .7);
+
+          if (alpha <= 0) continue;
+
+          ctx.save();
+
+          ctx.globalAlpha = alpha;
+          ctx.translate(x, y);
+          ctx.rotate(s.w * u);
+
+          ctx.scale(
+            Math.max(.15, Math.abs(Math.cos(s.f * u + s.ph))),
+            1
+          );
+
+          ctx.translate(-s.cx, -s.cy);
+
+          ctx.beginPath();
+
+          s.tri.forEach((p, i) => {
+            if (i) {
+              ctx.lineTo(p[0], p[1]);
+            } else {
+              ctx.moveTo(p[0], p[1]);
+            }
+          });
+
+          ctx.closePath();
+          ctx.clip();
+
+          ctx.drawImage(comp, 0, 0, 480, 960);
+
+          ctx.restore();
+        }
+      }
+
+      /* ---------- timeline ---------- */
+
+      const ghosts = [
+        ...document.querySelectorAll(".pill.ghost")
+      ];
+
+      const pill = $("pill");
+      const chev = [...$("chevrons").children];
+
+      function render(t, wait = false, now = 0, off = 0) {
+
+        // Background light + logo
+        $("glow").style.opacity = prog(t, 0, .5);
+
+        const fl = t < T_SHATTER
+          ? prog(t, .4, .9) * (.88 + .12 * Math.sin(t * 5))
+          : 1 - prog(t, T_SHATTER, T_SHATTER + .15);
+
+        $("flare").style.opacity = fl;
+
+        let k = prog(t, .2, .8, sm);
+
+        $("logo").style.opacity = k;
+        $("logo").style.transform =
+          `scale(${lerp(.88, 1, k)})`;
+
+        // 10 + headline
+        const shat = t >= T_SHATTER;
+
+        k = prog(t, .7, 1.5, sm);
+
+        $("ten").style.opacity = shat ? 0 : k;
+        $("ten").style.transform =
+          `scale(${lerp(.94, 1, k)})`;
+
+        k =
+          prog(t, 1.05, 1.6, sm) *
+          (1 - prog(t, T_SHATTER, T_SHATTER + .4, sm));
+
+        $("head1").style.opacity = k;
+
+        $("head1").style.transform =
+          `translateY(${(1 - prog(t, 1.05, 1.6)) * 8}px)`;
+
+        // Cracks
+        svg.style.opacity = shat ? 0 : 1;
+
+        cracks.forEach(c => {
+          c.el.style.strokeDashoffset =
+            1 - prog(t, c.start, c.start + c.dur, lin);
+        });
+
+        // Swipe hint
+        const hint =
+          prog(t, 1.95, 2.4, sm) *
+          (1 - prog(t, 3.0, 3.25, sm));
+
+        $("swipe").style.opacity = hint;
+
+        $("swipe").style.transform = wait
+          ? `scale(${(1 + .05 * Math.sin(now / 1000 * 5)).toFixed(4)})`
+          : "none";
+
+        $("chevrons").style.opacity = 1;
+
+        chev.forEach((c, i) => {
+          const ph = (now / 1000 * 1.2 + i * .5) % 1;
+
+          c.style.transform =
+            `translateY(${(1 - ph) * 24 + i * 12}px)`;
+
+          c.style.opacity =
+            Math.sin(Math.PI * ph) * .85 * hint;
+        });
+
+        // Pill + ghosts + ripple
+        const p = pillPose(t);
+        const show = t < T_SHATTER;
+
+        p.y += wait
+          ? off
+          : off * (1 - prog(t, 2.55, 2.95, sm));
+
+        pill.style.opacity = show ? p.o : 0;
+        pill.style.transform = poseCSS(p);
+
+        const trail = t > 3.2 && t < 3.85 && show;
+
+        ghosts.forEach((g, i) => {
+          const q = pillPose(t - .03 * (i + 1));
+
+          g.style.opacity = trail
+            ? .32 / (i + 1) *
+            Math.min(
+              prog(t, 3.2, 3.4, lin),
+              1 - prog(t, 3.7, 3.85, lin)
+            )
+            : 0;
+
+          g.style.transform = poseCSS(q);
+        });
+
+        const rp = prog(t, 2.55, 3.1, lin);
+        const rip = $("ripple");
+
+        rip.style.opacity =
+          Math.sin(Math.PI * rp) * .7 *
+          (rp > 0 && rp < 1);
+
+        rip.style.transform =
+          `translate3d(${(p.x - 15).toFixed(1)}px,${(p.y - 19).toFixed(1)}px,0) scale(${lerp(.4, 1, eOut(rp))})`;
+
+        // Impact flash
+        $("flash").style.opacity =
+          .5 *
+          prog(t, 3.7, 3.79, eOut) *
+          (1 - prog(t, 3.79, 4.15, sm));
+
+        // Shards
+        drawShards(t);
+
+        // End card
+        k = prog(t, 5.2, 5.75, sm);
+
+        $("head37").style.opacity = k;
+
+        $("head37").style.transform =
+          `translate3d(0,${(1 - eOut(k)) * 16}px,0)`;
+
+        ["box1", "box2"].forEach((id, i) => {
+          const a = 5.7 + i * .4;
+          const d = i ? 1 : -1;
+          const el = $(id);
+
+          const k0 = clamp((t - a) / .95) - 1;
+
+          const e =
+            1 +
+            2.4 * k0 * k0 * k0 +
+            1.4 * k0 * k0;
+
+          const fl = prog(t, a + .95, a + 1.5, sm);
+
+          const bob =
+            Math.sin((t - a) * 2.2 + i * 2.1) * 5 * fl;
+
+          const sway =
+            Math.sin((t - a) * 1.5 + i) * 1.2 * fl;
+
+          el.style.opacity =
+            prog(t, a, a + .4, sm);
+
+          el.style.transform =
+            `translate3d(${((1 - e) * d * 330).toFixed(2)}px,${bob.toFixed(2)}px,0) rotate(${(lerp(d * 9, 0, e) + sway).toFixed(2)}deg)`;
+
+          const u = t > a + 1.3
+            ? (((t - a - 1.3) % 2.6) / .75)
+            : 2;
+
+          const sh = el.lastElementChild;
+
+          sh.style.opacity = u < 1 ? 1 : 0;
+
+          sh.style.backgroundPosition =
+            `${lerp(-60, 160, clamp(u))}% 0`;
+        });
+
+        k = prog(t, 6.9, 7.3, sm);
+
+        $("pillText").style.opacity = k;
+
+        $("pillText").style.transform =
+          `scale(${lerp(.94, 1, k)})`;
+
+        k = prog(t, 7.2, 7.6, sm);
+
+        $("cta").style.opacity = k;
+
+        $("cta").style.transform =
+          `translateY(${(1 - k) * 10}px)`;
+
+        $("foot").style.opacity =
+          prog(t, 7.5, 8.0, sm);
+
+        // Loop fade
+        art.style.opacity =
+          t > DURATION + HOLD
+            ? 1 - (t - DURATION - HOLD) / FADE
+            : 1;
+      }
+
+      /* ---------- responsive ad fitting ---------- */
+
+      const adbox = $("adbox");
+
+      function fit() {
+        const w = adbox.clientWidth;
+        const h = adbox.clientHeight;
+
+        if (!w || !h) return;
+
+        // Preserve full 640 x 1280 artwork
+        const scale = Math.min(w / 640, h / 1280);
+
+        const x = (w - 640 * scale) / 2;
+        const y = (h - 1280 * scale) / 2;
+
+        stage.style.transform =
+          `translate(${x}px, ${y}px) scale(${scale})`;
+      }
+
+      window.addEventListener("resize", fit);
+      window.addEventListener("orientationchange", fit);
+
+      fit();
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(fit).observe(adbox);
+      }
+
+      /* ---------- visibility detection ---------- */
+
+      let visible = false;
+
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(entries => {
+          visible = entries[0].isIntersecting;
+        }, {
+          threshold: 0.15
+        }).observe($("slot"));
+      } else {
+        visible = true;
+      }
+
+      /* ---------- interaction ---------- */
+
+      $("cta").addEventListener("click", e => {
+        e.preventDefault();
+      });
+
+      const freeze =
+        new URLSearchParams(location.search).get("t");
+
+      const imgs = [...stage.querySelectorAll("img")];
+
+      let phase = "intro";
+      let T = 0;
+      let waitT = 0;
+      let offset = 0;
+
+      const waitBob = w =>
+        Math.sin((T_WAIT - 1.9 + w) / 1.1 * Math.PI * 2) * 4;
+
+      function go() {
+        if (phase === "play" || T < 2.15) return;
+
+        offset = phase === "wait"
+          ? waitBob(waitT) - waitBob(0)
+          : 0;
+
+        phase = "play";
+        T = T_WAIT;
+
+        stage.classList.remove("waiting");
+      }
+
+      ["swipe", "pill", "chevrons"].forEach(id => {
+        $(id).addEventListener("click", go);
+      });
+
+      $("swipe").addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          go();
+        }
+      });
+
+      /* ---------- load and initialize ---------- */
+
+      Promise.all(
+        imgs.map(img => {
+          if (img.complete && img.naturalWidth > 0) {
+            return Promise.resolve();
+          }
+
+          return img.decode
+            ? img.decode().catch(() => { })
+            : new Promise(resolve => {
+              img.addEventListener("load", resolve, { once: true });
+              img.addEventListener("error", resolve, { once: true });
+            });
+        })
+      )
+        .then(() => document.fonts.ready)
+        .then(() => {
+
+          // Build shatter artwork
+          buildComposite();
+
+          // Freeze a single frame for testing
+          if (freeze !== null) {
+            const frameTime = parseFloat(freeze);
+
+            if (Number.isFinite(frameTime)) {
+              render(frameTime);
+            } else {
+              console.warn("Invalid freeze time:", freeze);
+            }
+
+            window.__ready = true;
+            return;
+          }
+
+          let last = performance.now();
+
+          function loop(now) {
+
+            // Pause outside the advertisement section
+            if (!visible) {
+              last = now;
+              requestAnimationFrame(loop);
+              return;
+            }
+
+            const dt = Math.min(0.05, (now - last) / 1000);
+
+            last = now;
+
+            // Intro
+            if (phase === "intro") {
+              T += dt;
+
+              if (T >= T_WAIT) {
+                T = T_WAIT;
+                phase = "wait";
+                waitT = 0;
+              }
+            }
+
+            // Waiting for user tap
+            else if (phase === "wait") {
+              waitT += dt;
+            }
+
+            // Main animation
+            else {
+              T += dt;
+
+              if (T >= TOTAL) {
+                T = 0;
+                phase = "intro";
+                offset = 0;
+              }
+            }
+
+            stage.classList.toggle(
+              "waiting",
+              phase !== "play" && T >= 2.15
+            );
+
+            const wait = phase === "wait";
+
+            render(
+              T,
+              wait,
+              now,
+              wait ? waitBob(waitT) - waitBob(0) : offset
+            );
+
+            window.__phase = phase;
+
+            requestAnimationFrame(loop);
+          }
+
+          loop(last);
+        })
+        .catch(error => {
+          console.error(
+            "Panadol animation initialization failed:",
+            error
+          );
+        });
+
+      // Browser console testing
+      window.render = render;
+
+    })();
+  </script>
+
+</body>
+
+</html>
